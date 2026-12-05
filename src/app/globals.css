@@ -214,7 +214,44 @@ html.custom-cursor select {
   opacity: 1;
 }
 
+/* Rotating light that travels around a panel's border */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0deg, var(--teal) 40deg, transparent 90deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-angle 6s linear infinite;
+  pointer-events: none;
+}
+.cta-ring {
+  background: conic-gradient(from var(--angle), var(--line), var(--teal) 15%, var(--teal-deep) 25%, var(--line) 40%, var(--line) 60%, var(--coral) 75%, var(--line) 90%);
+  animation: rotate-angle 8s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
