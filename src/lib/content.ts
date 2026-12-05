@@ -9,6 +9,15 @@ const text = (max = 400) => z.string().trim().max(max);
 const url = z.union([z.literal(""), z.string().trim().max(600).regex(/^(https?:\/\/|\/|mailto:|tel:)/, "Must be a link (https://, /, mailto: or tel:)")]);
 
 export const productMarks = ["onegrid", "pay", "ai", "withu", "vibesphere"] as const;
+export const industryIcons = ["health", "property", "retail", "education", "finance", "faith", "manufacturing", "services", "logistics", "government"] as const;
+
+const slug = z.string().trim().regex(/^[a-z0-9-]{2,60}$/, "lowercase letters, numbers and dashes");
+const lines = (max = 12, len = 200) => z.array(text(len)).max(max).default([]);
+
+/** URL-safe slug from a title: "Websites & web apps" → "websites-web-apps". */
+export function slugify(s: string) {
+  return s.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export const contentSchema = z.object({
   company: z.object({
@@ -32,7 +41,68 @@ export const contentSchema = z.object({
   mission: text(900),
   vision: text(900),
   values: z.array(z.object({ title: text(60), body: text(300) })).max(8),
-  services: z.array(z.object({ title: text(80), body: text(400), tags: z.array(text(40)).max(6) })).max(12),
+  services: z
+    .array(
+      z.object({
+        title: text(80),
+        body: text(400),
+        tags: z.array(text(40)).max(6),
+        // Detail page (/services/[slug]); the slug comes from the title.
+        intro: text(1500).default(""),
+        features: lines(10),
+        deliverables: lines(8),
+      }),
+    )
+    .max(12),
+  industries: z
+    .array(
+      z.object({
+        slug,
+        name: text(60),
+        icon: z.enum(industryIcons),
+        summary: text(400),
+        problems: lines(8),
+        solutions: lines(8),
+      }),
+    )
+    .max(16)
+    .default([]),
+  caseStudies: z
+    .array(
+      z.object({
+        slug,
+        client: text(80),
+        title: text(140),
+        sector: text(60),
+        year: text(20),
+        kind: z.enum(["Client project", "Our product"]),
+        summary: text(400),
+        challenge: text(1500),
+        solution: text(1500),
+        features: lines(12),
+        stack: lines(12, 40),
+        link: url,
+        logo: url,
+        featured: z.boolean().default(false),
+      }),
+    )
+    .max(40)
+    .default([]),
+  testimonials: z.array(z.object({ quote: text(600), name: text(80), role: text(120) })).max(20).default([]),
+  insights: z
+    .array(
+      z.object({
+        slug,
+        title: text(160),
+        category: text(40),
+        date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD"),
+        excerpt: text(400),
+        // Plain text: blank line between paragraphs, "## " for headings, "- " for bullet points.
+        body: text(20000),
+      }),
+    )
+    .max(100)
+    .default([]),
   process: z.array(z.object({ title: text(40), body: text(300) })).max(8),
   products: z
     .array(
