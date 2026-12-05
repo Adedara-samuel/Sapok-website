@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Check, ExternalLink, Loader2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
-import { productMarks, type SiteContent } from "@/lib/content";
+import { industryIcons, productMarks, slugify, type SiteContent } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -79,7 +79,9 @@ function Repeater<T>({ items, onChange, blank, title, render }: { items: T[]; on
 
 /* ------------------------------- editor ------------------------------- */
 
-const TABS = ["Company", "Hero", "About", "Mission & vision", "Services", "Process", "Products", "Clients", "Numbers", "Contact"] as const;
+const TABS = ["Company", "Hero", "About", "Mission & vision", "Services", "Industries", "Work", "Testimonials", "Insights", "Process", "Products", "Clients", "Numbers", "Contact"] as const;
+
+const today = () => new Date().toISOString().slice(0, 10);
 type Tab = (typeof TABS)[number];
 
 export default function ContentEditor({ initial }: { initial: SiteContent }) {
@@ -213,15 +215,127 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
             <Repeater
               items={c.services}
               onChange={(v) => patch("services", v)}
-              blank={{ title: "", body: "", tags: [] }}
+              blank={{ title: "", body: "", tags: [], intro: "", features: [], deliverables: [] }}
               title={(v) => v.title}
               render={(v, set) => (
                 <>
-                  <Field label="Title"><Text value={v.title} onChange={(x) => set({ ...v, title: x })} /></Field>
+                  <Field label="Title" hint={`page: /services/${slugify(v.title) || "…"}`}><Text value={v.title} onChange={(x) => set({ ...v, title: x })} /></Field>
                   <Field label="Tags" hint="comma separated">
                     <Input value={v.tags.join(", ")} onChange={(e) => set({ ...v, tags: e.target.value.split(",").map((t) => t.trimStart()) })} onBlur={() => set({ ...v, tags: v.tags.map((t) => t.trim()).filter(Boolean) })} />
                   </Field>
-                  <div className="sm:col-span-2"><Field label="Description"><Text area value={v.body} onChange={(x) => set({ ...v, body: x })} /></Field></div>
+                  <div className="sm:col-span-2"><Field label="Short description" hint="shown on cards"><Text area value={v.body} onChange={(x) => set({ ...v, body: x })} /></Field></div>
+                  <div className="sm:col-span-2"><Field label="Page introduction" hint="shown on the service page"><Text area value={v.intro} onChange={(x) => set({ ...v, intro: x })} /></Field></div>
+                  <Field label="What's included" hint="one per line"><Lines value={v.features} onChange={(x) => set({ ...v, features: x })} /></Field>
+                  <Field label="What you receive" hint="one per line"><Lines value={v.deliverables} onChange={(x) => set({ ...v, deliverables: x })} /></Field>
+                </>
+              )}
+            />
+          )}
+
+          {tab === "Industries" && (
+            <Repeater
+              items={c.industries}
+              onChange={(v) => patch("industries", v)}
+              blank={{ slug: "new-industry", name: "", icon: "services", summary: "", problems: [], solutions: [] }}
+              title={(v) => v.name}
+              render={(v, set) => (
+                <>
+                  <Field label="Name"><Text value={v.name} onChange={(x) => set({ ...v, name: x, slug: slugify(x) || v.slug })} /></Field>
+                  <Field label="Icon">
+                    <Select value={v.icon} onValueChange={(x) => set({ ...v, icon: x as typeof v.icon })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {industryIcons.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <div className="sm:col-span-2"><Field label="Summary"><Text area value={v.summary} onChange={(x) => set({ ...v, summary: x })} /></Field></div>
+                  <Field label="Problems they face" hint="one per line"><Lines value={v.problems} onChange={(x) => set({ ...v, problems: x })} /></Field>
+                  <Field label="What we build" hint="one per line"><Lines value={v.solutions} onChange={(x) => set({ ...v, solutions: x })} /></Field>
+                </>
+              )}
+            />
+          )}
+
+          {tab === "Work" && (
+            <Repeater
+              items={c.caseStudies}
+              onChange={(v) => patch("caseStudies", v)}
+              blank={{ slug: "new-project", client: "", title: "", sector: "", year: String(new Date().getFullYear()), kind: "Client project", summary: "", challenge: "", solution: "", features: [], stack: [], link: "", logo: "", featured: false }}
+              title={(v) => `${v.client}${v.featured ? "  ★ featured" : ""}`}
+              render={(v, set) => (
+                <>
+                  <Field label="Client or product name"><Text value={v.client} onChange={(x) => set({ ...v, client: x })} /></Field>
+                  <Field label="Slug" hint={`page: /work/${v.slug}`}><Text value={v.slug} onChange={(x) => set({ ...v, slug: x.toLowerCase() })} /></Field>
+                  <div className="sm:col-span-2"><Field label="Headline"><Text value={v.title} onChange={(x) => set({ ...v, title: x })} /></Field></div>
+                  <Field label="Sector"><Text value={v.sector} onChange={(x) => set({ ...v, sector: x })} /></Field>
+                  <Field label="Year"><Text value={v.year} onChange={(x) => set({ ...v, year: x })} /></Field>
+                  <Field label="Type">
+                    <Select value={v.kind} onValueChange={(x) => set({ ...v, kind: x as typeof v.kind })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {["Client project", "Our product"].map((k) => <SelectItem key={k} value={k}>{k}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <Field label="Show on home page">
+                    <Select value={v.featured ? "yes" : "no"} onValueChange={(x) => set({ ...v, featured: x === "yes" })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="yes">Yes, feature it</SelectItem>
+                        <SelectItem value="no">No</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <Field label="Live link"><Text value={v.link} onChange={(x) => set({ ...v, link: x })} placeholder="https://" /></Field>
+                  <Field label="Logo or image URL" hint="/clients/… or https://"><Text value={v.logo} onChange={(x) => set({ ...v, logo: x })} /></Field>
+                  <div className="sm:col-span-2"><Field label="Summary" hint="shown on cards"><Text area value={v.summary} onChange={(x) => set({ ...v, summary: x })} /></Field></div>
+                  <div className="sm:col-span-2"><Field label="The challenge"><Text area value={v.challenge} onChange={(x) => set({ ...v, challenge: x })} /></Field></div>
+                  <div className="sm:col-span-2"><Field label="What we did"><Text area value={v.solution} onChange={(x) => set({ ...v, solution: x })} /></Field></div>
+                  <Field label="Features delivered" hint="one per line"><Lines value={v.features} onChange={(x) => set({ ...v, features: x })} /></Field>
+                  <Field label="Technology" hint="one per line"><Lines value={v.stack} onChange={(x) => set({ ...v, stack: x })} /></Field>
+                </>
+              )}
+            />
+          )}
+
+          {tab === "Testimonials" && (
+            <>
+              <p className="text-sm text-muted">Only add real quotes, approved by the person quoted. The testimonials section stays hidden while this list is empty.</p>
+              <Repeater
+                items={c.testimonials}
+                onChange={(v) => patch("testimonials", v)}
+                blank={{ quote: "", name: "", role: "" }}
+                title={(v) => v.name}
+                render={(v, set) => (
+                  <>
+                    <Field label="Name"><Text value={v.name} onChange={(x) => set({ ...v, name: x })} /></Field>
+                    <Field label="Role and company"><Text value={v.role} onChange={(x) => set({ ...v, role: x })} placeholder="CEO, Company" /></Field>
+                    <div className="sm:col-span-2"><Field label="Quote"><Text area value={v.quote} onChange={(x) => set({ ...v, quote: x })} /></Field></div>
+                  </>
+                )}
+              />
+            </>
+          )}
+
+          {tab === "Insights" && (
+            <Repeater
+              items={c.insights}
+              onChange={(v) => patch("insights", v)}
+              blank={{ slug: "new-article", title: "", category: "", date: today(), excerpt: "", body: "" }}
+              title={(v) => v.title}
+              render={(v, set) => (
+                <>
+                  <div className="sm:col-span-2"><Field label="Title"><Text value={v.title} onChange={(x) => set({ ...v, title: x })} /></Field></div>
+                  <Field label="Slug" hint={`page: /insights/${v.slug}`}><Text value={v.slug} onChange={(x) => set({ ...v, slug: x.toLowerCase() })} /></Field>
+                  <Field label="Category"><Text value={v.category} onChange={(x) => set({ ...v, category: x })} placeholder="AI, Web, Payments…" /></Field>
+                  <Field label="Date" hint="YYYY-MM-DD"><Input type="date" value={v.date} onChange={(e) => set({ ...v, date: e.target.value })} /></Field>
+                  <div className="sm:col-span-2"><Field label="Excerpt" hint="shown on cards"><Text area value={v.excerpt} onChange={(x) => set({ ...v, excerpt: x })} /></Field></div>
+                  <div className="sm:col-span-2">
+                    <Field label="Article" hint={'blank line = new paragraph · "## " heading · "- " bullet'}>
+                      <Textarea className="min-h-72 text-sm md:text-sm" value={v.body} onChange={(e) => set({ ...v, body: e.target.value })} />
+                    </Field>
+                  </div>
                 </>
               )}
             />

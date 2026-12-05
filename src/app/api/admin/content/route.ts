@@ -18,6 +18,7 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: `${issue?.path.join(" › ") || "Content"}: ${issue?.message ?? "invalid"}` }, { status: 400 });
   }
   await store().saveContent(parsed.data);
-  revalidatePath("/");
+  // Every public page reads this content, so refresh them all.
+  revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });
 }
