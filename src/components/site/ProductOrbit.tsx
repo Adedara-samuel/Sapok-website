@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { Product } from "@/lib/content";
 import { PRODUCT_MARKS, SapokMark } from "@/components/brand/SapokMarks";
 import { Button } from "@/components/ui/button";
-import type { ChapterProps } from "../chapters";
-import { ChapterHead, Rise, chapterPad } from "./ChapterHead";
+import { Reveal as Rise } from "./motion";
 
 const STATUS_TONE = { Live: "bg-teal", "In progress": "bg-coral", "Coming soon": "bg-amber-300" } as const;
 
@@ -18,10 +19,9 @@ function positions(n: number, r = 40) {
   });
 }
 
-/** Chapter 2 — the SAPOK ecosystem: products orbiting the company, with a live detail panel. */
-export default function EcosystemChapter({ content, go, setIdea }: ChapterProps) {
+/** The SAPOK ecosystem: products orbiting the company, with a live detail panel that tours itself. */
+export default function ProductOrbit({ products }: { products: Product[] }) {
   const reduce = useReducedMotion();
-  const products = content.products;
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const pos = positions(products.length);
@@ -38,18 +38,10 @@ export default function EcosystemChapter({ content, go, setIdea }: ChapterProps)
   const Mark = PRODUCT_MARKS[p.mark];
 
   return (
-    <div className={chapterPad}>
-      <ChapterHead
-        n={2}
-        tag="ecosystem"
-        title="One company."
-        highlight="A growing ecosystem."
-        intro="Besides building for clients, we build our own products — so we know what it takes to run software, not just ship it."
-      />
-
+    <div>
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
         {/* Orbit */}
-        <Rise step={2} className="relative mx-auto aspect-square w-full max-w-[520px]">
+        <Rise className="relative mx-auto aspect-square w-full max-w-[520px]">
           <div aria-hidden className="absolute inset-[20%] rounded-full bg-teal-deep/10 blur-3xl" />
           <div aria-hidden className="spin-slow absolute inset-[10%] rounded-full border border-dashed border-teal/25" />
           <div aria-hidden className="spin-rev absolute inset-[27%] rounded-full border border-teal/15" />
@@ -110,7 +102,7 @@ export default function EcosystemChapter({ content, go, setIdea }: ChapterProps)
         </Rise>
 
         {/* Detail panel */}
-        <Rise step={3}>
+        <Rise delay={0.15}>
           <AnimatePresence mode="wait">
             <motion.article
               key={p.slug}
@@ -148,13 +140,10 @@ export default function EcosystemChapter({ content, go, setIdea }: ChapterProps)
                     </a>
                   </Button>
                 ) : (
-                  <Button
-                    onClick={() => {
-                      setIdea(`Early access to ${p.name}`);
-                      go("contact");
-                    }}
-                  >
-                    Get early access <ArrowUpRight />
+                  <Button asChild>
+                    <Link href={`/contact?idea=${encodeURIComponent(`Early access to ${p.name}`)}`}>
+                      Get early access <ArrowUpRight />
+                    </Link>
                   </Button>
                 )}
               </div>
