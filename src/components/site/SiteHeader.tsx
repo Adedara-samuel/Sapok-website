@@ -52,12 +52,11 @@ export default function SiteHeader({ services, email, phone }: { services: Servi
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-4"}`}>
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6">
+      <div className="relative mx-auto w-full max-w-7xl px-3 sm:px-6" onMouseLeave={() => setMega(false)}>
         <div
           className={`relative flex h-14 items-center justify-between gap-3 rounded-full px-3 transition-all duration-500 sm:px-4 ${
             scrolled ? "border border-line bg-ink/75 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl" : "border border-transparent"
           }`}
-          onMouseLeave={() => setMega(false)}
         >
           <Link href="/" className="flex items-center gap-2.5" aria-label="SAPOK TECH home">
             <SapokMark className="size-8 transition-transform duration-500 hover:rotate-[360deg]" />
@@ -93,22 +92,30 @@ export default function SiteHeader({ services, email, phone }: { services: Servi
               <Menu className="size-4" />
             </button>
           </div>
+        </div>
 
-          {/* Services mega menu */}
-          <AnimatePresence>
-            {mega && (
+        {/* Services mega menu. Lives outside the blurred header bar: a backdrop blur nested
+            inside another one can't see the page, which made the menu look see-through. */}
+        <AnimatePresence>
+          {mega && (
+            <motion.div
+              initial={{ y: 10, scale: 0.98 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 6, scale: 0.98 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="absolute inset-x-3 top-full hidden pt-3 sm:inset-x-6 lg:block"
+            >
               <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                transition={{ duration: 0.25, ease: EASE }}
-                className="absolute inset-x-0 top-full hidden pt-3 lg:block"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="glass grid grid-cols-[1fr_260px] gap-2 p-2"
               >
-                <div className="panel grid grid-cols-[1fr_260px] gap-2 overflow-hidden p-2 shadow-2xl shadow-black/50">
                   <ul className="grid grid-cols-2 gap-1">
                     {services.map((s, i) => (
                       <motion.li key={s.slug} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i }}>
-                        <Link href={`/services/${s.slug}`} className="group block rounded-2xl p-3.5 transition hover:bg-raised">
+                        <Link href={`/services/${s.slug}`} className="group block rounded-2xl border border-transparent p-3.5 transition hover:border-paper/10 hover:bg-paper/[0.05]">
                           <span className="flex items-center gap-2 text-sm font-semibold transition group-hover:text-teal">
                             {s.title} <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
                           </span>
@@ -117,21 +124,20 @@ export default function SiteHeader({ services, email, phone }: { services: Servi
                       </motion.li>
                     ))}
                   </ul>
-                  <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-br from-teal-deep/25 via-raised to-raised p-5">
+                  <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-paper/10 bg-gradient-to-br from-teal/20 via-paper/[0.04] to-coral/10 p-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]">
                     <div aria-hidden className="spin-slow absolute -right-16 -top-16 size-48 rounded-full border border-dashed border-teal/30" />
                     <div className="relative">
                       <p className="eyebrow text-teal">Not sure what you need?</p>
                       <p className="mt-2 font-display text-lg font-bold leading-snug">Tell us the idea. We&apos;ll shape the plan.</p>
                     </div>
                     <Button asChild size="sm" className="relative mt-6 self-start">
-                      <Link href="/contact">Free consultation <ArrowRight /></Link>
+                      <Link href="/contact">Book a consultation <ArrowRight /></Link>
                     </Button>
                   </div>
-                </div>
               </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <motion.div aria-hidden className="fixed inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-teal via-teal-deep to-coral" style={{ scaleX: progress }} />

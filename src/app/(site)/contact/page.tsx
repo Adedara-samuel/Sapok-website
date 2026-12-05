@@ -57,7 +57,7 @@ export default async function ContactPage() {
             <p className="eyebrow text-teal">What happens next</p>
             <ol className="mt-4 space-y-3 text-sm text-muted">
               <li><span className="mr-2 font-mono text-teal">01</span>We read your idea and reply, usually within a day.</li>
-              <li><span className="mr-2 font-mono text-teal">02</span>A free call to understand goals, users and budget.</li>
+              <li><span className="mr-2 font-mono text-teal">02</span>A call to understand your goals, users and budget.</li>
               <li><span className="mr-2 font-mono text-teal">03</span>A clear proposal: scope, timeline and cost.</li>
             </ol>
           </Reveal>
