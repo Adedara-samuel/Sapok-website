@@ -133,13 +133,24 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
         </Button>
       </div>
 
-      <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+      {/* Phones: swipe sideways (no scrollbar, faded edges). Larger screens: tabs wrap, nothing hidden. */}
+      <div
+        role="tablist"
+        aria-label="Content sections"
+        className="-mx-1 flex gap-1.5 overflow-x-auto px-1 py-1 [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-16px),transparent)] [scrollbar-width:none] md:flex-wrap md:overflow-visible md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+      >
         {TABS.map((t) => (
           <button
             key={t}
-            onClick={() => setTab(t)}
-            className={`shrink-0 rounded-full px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition ${tab === t ? "bg-teal text-ink" : "border border-line text-muted hover:text-paper"}`}
+            role="tab"
+            aria-selected={tab === t}
+            onClick={(e) => {
+              setTab(t);
+              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            }}
+            className={`relative isolate shrink-0 rounded-full border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${tab === t ? "border-transparent text-ink" : "border-line text-muted hover:border-teal/40 hover:text-paper"}`}
           >
+            {tab === t && <motion.span layoutId="content-tab" className="absolute inset-0 -z-10 rounded-full bg-teal" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
             {t}
           </button>
         ))}
