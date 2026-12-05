@@ -88,7 +88,7 @@ export function ClientMarquee({ clients }: { clients: Content["clients"] }) {
       <Marquee speed={30}>
         {[...clients, ...clients].map((c, i) => (
           <span key={i} className="mx-4 flex h-20 w-48 items-center justify-center gap-3 rounded-2xl border border-line bg-white/95 px-5 shadow-sm transition hover:-translate-y-1">
-            {c.logo ? <img src={c.logo} alt={c.name} className="max-h-12 max-w-full object-contain" loading="lazy" /> : <span className="font-display font-bold text-[#052019]">{c.name}</span>}
+            {c.logo ? <img src={c.logo} alt={c.name} className="h-12 w-full object-contain" loading="lazy" /> : <span className="font-display font-bold text-[#052019]">{c.name}</span>}
           </span>
         ))}
       </Marquee>
@@ -125,7 +125,7 @@ export function WorkCard({ w, large = false }: { w: CaseStudy; large?: boolean }
         <div aria-hidden className="absolute size-56 rounded-full bg-teal-deep/20 blur-3xl transition duration-700 group-hover:scale-125" />
         {w.logo ? (
           <span className={`relative grid place-items-center overflow-hidden rounded-3xl shadow-2xl shadow-black/40 transition duration-700 group-hover:scale-105 group-hover:-rotate-2 ${w.kind === "Our product" ? "size-28" : "h-28 w-56 bg-white p-5"}`}>
-            <img src={w.logo} alt={w.client} className={w.kind === "Our product" ? "size-full object-cover" : "max-h-full max-w-full object-contain"} loading="lazy" />
+            <img src={w.logo} alt={w.client} className={`size-full ${w.kind === "Our product" ? "object-cover" : "object-contain"}`} loading="lazy" />
           </span>
         ) : (
           <span className="relative font-display text-3xl font-extrabold">{w.client}</span>

@@ -44,8 +44,8 @@ export default async function WorkPage() {
             {content.clients.map((c) => {
               const inner = (
                 <>
-                  <span className="grid h-24 place-items-center rounded-2xl bg-white p-4">
-                    {c.logo ? <img src={c.logo} alt={c.name} className="max-h-full max-w-full object-contain" loading="lazy" /> : <span className="font-display font-bold text-[#052019]">{c.name}</span>}
+                  <span className="grid h-24 place-items-center overflow-hidden rounded-2xl bg-white p-4">
+                    {c.logo ? <img src={c.logo} alt={c.name} className="size-full object-contain transition duration-500 group-hover:scale-105" loading="lazy" /> : <span className="font-display font-bold text-[#052019]">{c.name}</span>}
                   </span>
                   <span className="mt-4 block font-semibold">{c.name}</span>
                   <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{c.sector}</span>
@@ -54,9 +54,9 @@ export default async function WorkPage() {
               return (
                 <StaggerItem key={c.name}>
                   {c.link ? (
-                    <a href={c.link} target="_blank" rel="noopener noreferrer" className="panel spotlight block p-4 transition hover:-translate-y-1 hover:border-teal/40">{inner}</a>
+                    <a href={c.link} target="_blank" rel="noopener noreferrer" className="panel spotlight group block p-4 transition hover:-translate-y-1 hover:border-teal/40">{inner}</a>
                   ) : (
-                    <div className="panel spotlight p-4">{inner}</div>
+                    <div className="panel spotlight group p-4">{inner}</div>
                   )}
                 </StaggerItem>
               );

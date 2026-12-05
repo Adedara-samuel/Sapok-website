@@ -404,8 +404,8 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
                   <Field label="Logo URL" hint="https://… or /clients/…"><Text value={v.logo} onChange={(x) => set({ ...v, logo: x })} /></Field>
                   <Field label="Website"><Text value={v.link} onChange={(x) => set({ ...v, link: x })} placeholder="https://" /></Field>
                   {v.logo ? (
-                    <div className="grid h-24 place-items-center rounded-xl bg-white p-3 sm:col-span-2">
-                      <img src={v.logo} alt="" className="max-h-full max-w-full object-contain" />
+                    <div className="grid h-24 place-items-center overflow-hidden rounded-xl bg-white p-3 sm:col-span-2">
+                      <img src={v.logo} alt="" className="size-full object-contain" />
                     </div>
                   ) : null}
                 </>

@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <div aria-hidden className="absolute size-80 rounded-full bg-teal-deep/20 blur-3xl" />
           {w.logo ? (
             <span className={`relative grid place-items-center overflow-hidden rounded-[28px] shadow-2xl shadow-black/50 ${w.kind === "Our product" ? "size-40" : "h-40 w-80 bg-white p-8"}`}>
-              <img src={w.logo} alt={w.client} className={w.kind === "Our product" ? "size-full object-cover" : "max-h-full max-w-full object-contain"} />
+              <img src={w.logo} alt={w.client} className={`size-full ${w.kind === "Our product" ? "object-cover" : "object-contain"}`} />
             </span>
           ) : (
             <span className="relative font-display text-5xl font-extrabold">{w.client}</span>
