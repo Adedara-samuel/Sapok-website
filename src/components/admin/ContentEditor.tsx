@@ -382,7 +382,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
                       </SelectContent>
                     </Select>
                   </Field>
-                  <Field label="Link" hint="leave empty → “Get early access”"><Text value={v.link} onChange={(x) => set({ ...v, link: x })} placeholder="https://" /></Field>
+                  <Field label="Link" hint="leave empty → “Book a demo”"><Text value={v.link} onChange={(x) => set({ ...v, link: x })} placeholder="https://" /></Field>
                   <Field label="Slug" hint="a-z, 0-9, dashes"><Text value={v.slug} onChange={(x) => set({ ...v, slug: x.toLowerCase() })} /></Field>
                   <div className="sm:col-span-2"><Field label="Summary"><Text area value={v.summary} onChange={(x) => set({ ...v, summary: x })} /></Field></div>
                   <div className="sm:col-span-2"><Field label="Features" hint="one per line"><Lines value={v.features} onChange={(x) => set({ ...v, features: x })} /></Field></div>

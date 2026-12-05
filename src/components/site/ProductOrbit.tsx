@@ -141,8 +141,8 @@ export default function ProductOrbit({ products }: { products: Product[] }) {
                   </Button>
                 ) : (
                   <Button asChild>
-                    <Link href={`/contact?idea=${encodeURIComponent(`Early access to ${p.name}`)}`}>
-                      Get early access <ArrowUpRight />
+                    <Link href={`/contact?idea=${encodeURIComponent(`Book a demo of ${p.name}`)}`}>
+                      Book a demo <ArrowUpRight />
                     </Link>
                   </Button>
                 )}

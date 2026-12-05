@@ -48,7 +48,7 @@ export default async function ProductsPage() {
                   {p.link ? (
                     <Button asChild><a href={p.link} target="_blank" rel="noopener noreferrer">Open {p.name} <ArrowUpRight /></a></Button>
                   ) : (
-                    <Button asChild variant="outline"><Link href={`/contact?idea=${encodeURIComponent(`Early access to ${p.name}`)}`}>Get early access <ArrowUpRight /></Link></Button>
+                    <Button asChild variant="outline"><Link href={`/contact?idea=${encodeURIComponent(`Book a demo of ${p.name}`)}`}>Book a demo <ArrowUpRight /></Link></Button>
                   )}
                 </div>
               </StaggerItem>
