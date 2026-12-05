@@ -2,7 +2,7 @@
 
 The company website for **SAPOK TECH**, plus a private admin console to run it.
 
-- **Public site** (`/`): eight full-screen chapters — Idea → Reality, Products, Services, Process, Clients, Mission, About, Contact — moved through with depth transitions instead of a long scroll (wheel/trackpad with pull-to-continue, arrow and number keys, swipe, the chapter dial, or the menu). Light and dark themes.
+- **Public site**: a multi-page site with Home, Services (+ a page per service), Industries, Work (case studies), Products, Insights (articles), About and Contact. Motion throughout: page transitions, scroll reveals, a product orbit, marquees and pointer spotlights (all respecting reduced-motion). Includes sitemap, robots and structured data. Light and dark themes.
 - **Admin console** (`/admin`): dashboard, enquiry inbox, a full website-content editor, and account settings.
 - **Enquiries**: every message from the contact form is saved to the admin inbox **and** emailed to you.
 
@@ -54,13 +54,14 @@ If email isn't configured, enquiries are still saved to the inbox. The dashboard
 ```
 src/
   app/
-    page.tsx                  public site (reads content from the store)
+    (site)/                   public pages: home, services, industries, work, products, insights, about, contact
+    sitemap.ts, robots.ts     SEO files built from the stored content
     admin/login               sign-in
     admin/(console)/          dashboard, inbox, content, settings (owner only)
     api/enquiries             public contact form → save + email
     api/admin/*               login, logout, content, enquiries, account
   components/
-    site/                     chapter engine (Experience.tsx) + chapters/
+    site/                     header, footer, motion helpers, shared page blocks
     admin/                    console UI
     brand/                    SAPOK logos as vector components
   lib/
