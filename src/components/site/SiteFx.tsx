@@ -63,7 +63,7 @@ export default function SiteFx({ whatsapp, assets }: { whatsapp: string; assets:
           >
             <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#25d366] opacity-30 [animation-duration:2.6s]" />
             <MessageCircle className="relative size-6" />
-            <span className="relative hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-500 group-hover:max-w-40 sm:inline">Chat with us</span>
+            <span className="relative hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-500 group-hover:max-w-40 group-hover:pr-1 sm:inline-block">Chat with us</span>
           </motion.a>
         )}
       </AnimatePresence>
