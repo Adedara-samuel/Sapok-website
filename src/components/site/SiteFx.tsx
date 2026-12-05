@@ -18,6 +18,8 @@ export default function SiteFx({ whatsapp, assets }: { whatsapp: string; assets:
   useEffect(() => {
     // The boot sequence plays once per browser session, on the first page visited.
     try {
+      // sessionStorage only exists after hydration, so this has to run in an effect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (sessionStorage.getItem("sapok:booted") !== "1") setBoot(true);
     } catch {}
     const t = setTimeout(() => setFab(true), 1500);

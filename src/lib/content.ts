@@ -8,7 +8,7 @@ import { z } from "zod";
 const text = (max = 400) => z.string().trim().max(max);
 const url = z.union([z.literal(""), z.string().trim().max(600).regex(/^(https?:\/\/|\/|mailto:|tel:)/, "Must be a link (https://, /, mailto: or tel:)")]);
 
-export const productMarks = ["onegrid", "pay", "ai", "withu", "vibesphere"] as const;
+export const productMarks = ["onegrid", "pay", "ai", "withu", "vibesphere", "ivf"] as const;
 export const industryIcons = ["health", "property", "retail", "education", "finance", "faith", "manufacturing", "services", "logistics", "government"] as const;
 
 const slug = z.string().trim().regex(/^[a-z0-9-]{2,60}$/, "lowercase letters, numbers and dashes");
@@ -244,7 +244,7 @@ export const defaultContent: SiteContent = {
       slug: "healthcare", name: "Healthcare", icon: "health",
       summary: "Hospitals, clinics and health villages running on connected records instead of paper folders.",
       problems: ["Patient files lost or duplicated between departments", "Long queues at registration and billing", "No clear view of revenue, stock or performance", "Sensitive health data stored without proper controls"],
-      solutions: ["Hospital and clinic management systems", "Electronic medical records with role-based access", "Appointments, reminders and patient portals", "Pharmacy, laboratory and billing modules", "Management dashboards and reports"],
+      solutions: ["Hospital and clinic management systems", "IVF and fertility clinic software (see Overcare IVF)", "Electronic medical records with role-based access", "Appointments, reminders and patient portals", "Pharmacy, laboratory and billing modules", "Management dashboards and reports"],
     },
     {
       slug: "real-estate", name: "Real estate", icon: "property",
@@ -414,6 +414,16 @@ export const defaultContent: SiteContent = {
       features: ["Short-video Pulses", "Trending Waves", "Realtime chat", "Tribes & Echoes"],
       link: "",
       mark: "vibesphere",
+    },
+    {
+      slug: "overcare-ivf",
+      name: "Overcare IVF",
+      category: "Healthcare · Fertility",
+      status: "In progress",
+      summary: "Clinic management built only for IVF: patients and treatment cycles, the embryology lab, pharmacy, billing and reports, with each hospital on its own branded link and every role seeing only what it should.",
+      features: ["Patients & IVF cycles", "Embryology lab with witness checks", "Pharmacy, billing & reports", "Donors, surrogates & waiting list", "Multi-hospital, own branding", "Role-based access & 2-step sign-in"],
+      link: "",
+      mark: "ivf",
     },
   ],
   clients: [

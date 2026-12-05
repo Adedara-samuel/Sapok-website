@@ -77,14 +77,13 @@ export function Counter({ value, suffix = "", className }: { value: number; suff
   const reduce = useReducedMotion();
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) return void setN(value);
+    if (!inView || reduce) return;
     const c = animate(0, value, { duration: 1.8, ease: EASE, onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, value, reduce]);
   return (
     <span ref={ref} className={className}>
-      {n.toLocaleString()}
+      {(reduce ? value : n).toLocaleString()}
       {suffix}
     </span>
   );

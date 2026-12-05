@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Clock, Quote } from "lucide-react";
 import type { SiteContent } from "@/lib/content";
 import { formatDate, readingMinutes, type Service } from "@/lib/site-content";
 import { Button } from "@/components/ui/button";
-import { serviceIcon } from "./icons";
+import { ServiceIcon } from "./icons";
 import { Counter, Marquee, MaskedLines, Reveal, Stagger, StaggerItem } from "./motion";
 import { sectionY, shell } from "./SectionHead";
 
@@ -99,12 +99,11 @@ export function ClientMarquee({ clients }: { clients: Content["clients"] }) {
 /* ------------------------------------------------------------------ */
 
 export function ServiceCard({ s, i }: { s: Service; i: number }) {
-  const Icon = serviceIcon(s.title);
   return (
     <Link href={`/services/${s.slug}`} className="panel spotlight group relative flex h-full flex-col overflow-hidden p-7 transition duration-500 hover:-translate-y-1.5 hover:border-teal/40">
       <span aria-hidden className="absolute right-6 top-5 font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</span>
       <span className="grid size-12 place-items-center rounded-2xl bg-teal/10 text-teal transition duration-500 group-hover:scale-110 group-hover:bg-teal group-hover:text-ink">
-        <Icon className="size-6" strokeWidth={1.7} />
+        <ServiceIcon title={s.title} className="size-6" strokeWidth={1.7} />
       </span>
       <h3 className="mt-6 font-display text-xl font-bold tracking-tight">{s.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.body}</p>

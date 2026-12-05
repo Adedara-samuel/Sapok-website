@@ -24,6 +24,8 @@ export default function ContactForm({ services }: { services: { slug: string; ti
     const fromIdea = q.get("idea")?.slice(0, 200) ?? "";
     const fromService = services.find((s) => s.slug === q.get("service"))?.title ?? "";
     if (!fromIdea && !fromService) return;
+    // The URL is only readable after hydration, so the prefill has to happen here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIdea(fromIdea);
     setForm((f) => ({ ...f, service: fromService || f.service, message: fromIdea ? `My idea: ${fromIdea}\n\n` : f.message }));
   }, [services]);

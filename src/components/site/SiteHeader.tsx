@@ -36,11 +36,14 @@ export default function SiteHeader({ services, email, phone }: { services: Servi
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on navigation and lock scroll while the mobile menu is open.
-  useEffect(() => {
+  // Close menus on navigation (adjusting state during render, as React recommends).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setOpen(false);
     setMega(false);
-  }, [pathname]);
+  }
+  // Lock page scroll while the mobile menu is open.
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);

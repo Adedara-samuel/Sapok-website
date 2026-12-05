@@ -109,6 +109,24 @@ export function VibeSphereMark({ className, title = "VibeSphere" }: MarkProps) {
   );
 }
 
+/** Overcare IVF — an early embryo: a ring holding four dividing cells. */
+export function IvfMark({ className, title = "Overcare IVF" }: MarkProps) {
+  const id = useId();
+  const f = `url(#${id})`;
+  return (
+    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={title}>
+      <defs>
+        <Teal id={id} />
+      </defs>
+      <circle cx="50" cy="50" r="38" fill="none" stroke={f} strokeWidth="8" />
+      <circle cx="40" cy="40" r="11" fill={f} />
+      <circle cx="60" cy="40" r="11" fill={f} />
+      <circle cx="40" cy="60" r="11" fill={f} />
+      <circle cx="60" cy="60" r="11" fill={f} opacity="0.75" />
+    </svg>
+  );
+}
+
 /** WITHU uses its own artwork. */
 export function WithuMark({ className, title = "WITHU" }: MarkProps) {
   return <img src="/products/withu.jpg" alt={title} className={`${className ?? ""} rounded-[22%] object-cover`} />;
@@ -121,6 +139,7 @@ export const PRODUCT_MARKS = {
   ai: SapokAiMark,
   withu: WithuMark,
   vibesphere: VibeSphereMark,
+  ivf: IvfMark,
 } as const;
 
 /**

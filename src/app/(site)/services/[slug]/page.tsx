@@ -5,7 +5,7 @@ import { ArrowRight, Check, PackageCheck } from "lucide-react";
 import { getContent, servicesOf, siteUrl } from "@/lib/site-content";
 import { Button } from "@/components/ui/button";
 import { CtaBand, PageHero, ServiceCard, WorkCard } from "@/components/site/blocks";
-import { serviceIcon } from "@/components/site/icons";
+import { ServiceIcon } from "@/components/site/icons";
 import { SectionHead, sectionY, shell } from "@/components/site/SectionHead";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/motion";
 
@@ -28,7 +28,6 @@ export default async function ServicePage({ params }: Props) {
   const index = services.findIndex((x) => x.slug === slug);
   if (index < 0) notFound();
   const s = services[index];
-  const Icon = serviceIcon(s.title);
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 4);
   // Case studies whose stack or summary mentions this service's tags
   const related = content.caseStudies.filter((w) => s.tags.some((t) => [...w.stack, w.summary].join(" ").toLowerCase().includes(t.toLowerCase()))).slice(0, 2);
@@ -42,7 +41,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className={`${shell} grid gap-10 pb-20 lg:grid-cols-[1.3fr_1fr]`}>
         <Reveal className="panel spotlight p-8 sm:p-10">
-          <span className="grid size-14 place-items-center rounded-2xl bg-teal/10 text-teal"><Icon className="size-7" strokeWidth={1.6} /></span>
+          <span className="grid size-14 place-items-center rounded-2xl bg-teal/10 text-teal"><ServiceIcon title={s.title} className="size-7" strokeWidth={1.6} /></span>
           <p className="mt-6 text-lg leading-relaxed text-paper/85 sm:text-xl">{s.intro}</p>
           <div className="mt-6 flex flex-wrap gap-2">{s.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
         </Reveal>

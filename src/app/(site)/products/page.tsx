@@ -11,7 +11,7 @@ import { Stagger, StaggerItem } from "@/components/site/motion";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "SAPOK TECH's own products: Sapok OneGrid, SAPOK Pay, SAPOK AI, WITHU and VibeSphere.",
+  description: "SAPOK TECH's own products: Sapok OneGrid, SAPOK Pay, SAPOK AI, WITHU, VibeSphere and Overcare IVF.",
   alternates: { canonical: "/products" },
 };
 

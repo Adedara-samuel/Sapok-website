@@ -11,7 +11,7 @@ const LOG = [
   ["sapok.os", "v2026.1"],
   ["initialising core", "ok"],
   ["mounting modules", "web · mobile · desktop · ai · pay"],
-  ["linking ecosystem", "5 products"],
+  ["linking ecosystem", "6 products"],
   ["loading clients", "4 online"],
   ["calibrating ideas → reality", "ok"],
 ] as const;
