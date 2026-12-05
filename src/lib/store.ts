@@ -33,7 +33,11 @@ interface Store {
 /** Merge stored content over defaults so newly added fields always have a value. */
 function withDefaults(stored: unknown): SiteContent {
   const parsed = contentSchema.partial().safeParse(stored);
-  return parsed.success ? { ...defaultContent, ...parsed.data } : defaultContent;
+  if (!parsed.success || !stored || typeof stored !== "object") return defaultContent;
+  // Only keys actually saved override the defaults. Schema `.default()`s would otherwise
+  // turn a section added after the last save (e.g. caseStudies) into an empty list.
+  const saved = Object.fromEntries(Object.entries(parsed.data).filter(([k]) => k in stored));
+  return { ...defaultContent, ...saved };
 }
 
 /* ---------------------------------- MongoDB --------------------------------- */
