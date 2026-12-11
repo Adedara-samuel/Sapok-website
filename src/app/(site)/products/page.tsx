@@ -11,7 +11,7 @@ import { Stagger, StaggerItem } from "@/components/site/motion";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "SAPOK TECH's own products: Sapok OneGrid, SAPOK Pay, SAPOK AI, WITHU, VibeSphere and Overcare IVF.",
+  description: "SAPOK TECH's own products: Oja (online stores for Nigerian businesses), Sapok OneGrid, SAPOK Pay, SAPOK AI, WITHU, VibeSphere and Overcare IVF.",
   alternates: { canonical: "/products" },
 };
 
@@ -21,7 +21,7 @@ export default async function ProductsPage() {
   const { products } = await getContent();
   return (
     <>
-      <PageHero tag="products" title="One company." highlight="A growing ecosystem." intro="Besides building for clients, we build and run our own products, from organisation management and payments to AI and social apps. Running them is how we know what it takes to keep software healthy." />
+      <PageHero tag="products" title="One company." highlight="A growing ecosystem." intro="Besides building for clients, we build and run our own products, from online stores and organisation management to payments, AI and social apps. Running them is how we know what it takes to keep software healthy." />
       <section className={`${shell} pb-20`}>
         <ProductOrbit products={products} />
       </section>

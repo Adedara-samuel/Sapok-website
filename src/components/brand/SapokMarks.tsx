@@ -127,6 +127,29 @@ export function IvfMark({ className, title = "Overcare IVF" }: MarkProps) {
   );
 }
 
+/** Oja by SAPOK: its own brand mark, a shopping bag with an "o" and an orange coin (same as the Oja app). */
+export function OjaMark({ className, title = "Oja by SAPOK" }: MarkProps) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={title}>
+      <defs>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2dd4bf" />
+          <stop offset="1" stopColor="#00a37e" />
+        </linearGradient>
+        <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fbbf24" />
+          <stop offset="1" stopColor="#f97316" />
+        </linearGradient>
+      </defs>
+      <path d="M37 38v-7a13 13 0 0 1 26 0v7" fill="none" stroke={`url(#${id}g)`} strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M22 38h56a4 4 0 0 1 4 4l-3 40a10 10 0 0 1-10 9H31a10 10 0 0 1-10-9l-3-40a4 4 0 0 1 4-4z" fill={`url(#${id}g)`} />
+      <circle cx="50" cy="64" r="12" fill="none" stroke="#fff" strokeWidth="7" />
+      <circle cx="84" cy="17" r="8.5" fill={`url(#${id}c)`} />
+    </svg>
+  );
+}
+
 /** WITHU uses its own artwork. */
 export function WithuMark({ className, title = "WITHU" }: MarkProps) {
   return <img src="/products/withu.jpg" alt={title} className={`${className ?? ""} rounded-[22%] object-cover`} />;
@@ -134,6 +157,7 @@ export function WithuMark({ className, title = "WITHU" }: MarkProps) {
 
 /** Product mark by key (matches `productMarks` in lib/content). */
 export const PRODUCT_MARKS = {
+  oja: OjaMark,
   onegrid: OneGridMark,
   pay: SapokPayMark,
   ai: SapokAiMark,

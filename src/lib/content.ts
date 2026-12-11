@@ -8,7 +8,7 @@ import { z } from "zod";
 const text = (max = 400) => z.string().trim().max(max);
 const url = z.union([z.literal(""), z.string().trim().max(600).regex(/^(https?:\/\/|\/|mailto:|tel:)/, "Must be a link (https://, /, mailto: or tel:)")]);
 
-export const productMarks = ["onegrid", "pay", "ai", "withu", "vibesphere", "ivf"] as const;
+export const productMarks = ["oja", "onegrid", "pay", "ai", "withu", "vibesphere", "ivf"] as const;
 export const industryIcons = ["health", "property", "retail", "education", "finance", "faith", "manufacturing", "services", "logistics", "government"] as const;
 
 const slug = z.string().trim().regex(/^[a-z0-9-]{2,60}$/, "lowercase letters, numbers and dashes");
@@ -256,7 +256,7 @@ export const defaultContent: SiteContent = {
       slug: "retail-ecommerce", name: "Retail & e-commerce", icon: "retail",
       summary: "Brands and manufacturers selling online with secure checkout and real-time stock.",
       problems: ["Orders taken by phone and DM with no records", "Stock that never matches the shelf", "Manual payment confirmation", "No data on best-selling products"],
-      solutions: ["Online stores with Paystack checkout", "Inventory and order management", "Delivery tracking and notifications", "Customer accounts and loyalty", "Sales dashboards"],
+      solutions: ["Oja, our own online-store platform (oja.sapoktech.xyz)", "Online stores with Paystack checkout", "Inventory and order management", "Delivery tracking and notifications", "Customer accounts and loyalty", "Sales dashboards"],
     },
     {
       slug: "education", name: "Education", icon: "education",
@@ -313,6 +313,17 @@ export const defaultContent: SiteContent = {
       link: "https://ruomax.vercel.app", logo: "/clients/ruomax.png",
     },
     {
+      slug: "oja", client: "Oja by SAPOK", kind: "Our product",
+      title: "Oja: online stores for Nigerian businesses",
+      sector: "E-commerce · Retail", year: "2026", featured: true,
+      summary: "Our own e-commerce platform: any business gets a branded online store, takes payment through its own Paystack account and runs orders, stock and delivery from one dashboard.",
+      challenge: "Many Nigerian businesses still sell through DMs and phone calls: orders get lost, stock never matches the shelf, payments are confirmed by hand and there is no record of who bought what. Foreign store builders charge in dollars and do not handle Nigerian delivery and payment realities.",
+      solution: "We built Oja end to end. Each business gets its own store address and can choose and customise a ready-made design. Customers pay through Paystack straight into the business's own account, with every payment verified on the server before an order is confirmed. Behind the store, one dashboard runs products and variants, inventory, orders and delivery zones by state and city, discounts, customer reviews, staff roles and sales reports. A paid live demo lets businesses try the whole thing before they sign up.",
+      features: ["Branded storefronts with their own address", "Payments into the vendor's own Paystack account", "Delivery fees by state and city, riders and order tracking", "Inventory that never oversells", "Discount codes and verified-buyer reviews", "Store designer with drafts and version history", "Staff roles and permissions", "Naira pricing with monthly, quarterly and yearly plans"],
+      stack: ["Next.js", "React", "PostgreSQL", "Paystack", "Vercel"],
+      link: "https://oja.sapoktech.xyz", logo: "/products/oja.svg",
+    },
+    {
       slug: "withu", client: "WITHU", kind: "Our product",
       title: "WITHU: a private space for two people who are apart",
       sector: "Lifestyle · Social", year: "2025", featured: true,
@@ -365,6 +376,16 @@ export const defaultContent: SiteContent = {
     { title: "Grow", body: "We stay on: support, improvements and new features as your business grows." },
   ],
   products: [
+    {
+      slug: "oja",
+      name: "Oja by SAPOK",
+      category: "E-commerce · Online stores",
+      status: "Live",
+      summary: "Everything a Nigerian business needs to sell online: your own branded store with its own address, payments straight into your Paystack account, delivery fees by state and city, and one dashboard for products, orders, customers and growth.",
+      features: ["Branded online store in minutes", "Paystack payments to your own account", "Delivery zones, riders & order tracking", "Inventory, discounts & customer reviews", "Ready-made store designs you can customise", "Staff roles, reports & live demo"],
+      link: "https://oja.sapoktech.xyz",
+      mark: "oja",
+    },
     {
       slug: "onegrid",
       name: "Sapok OneGrid",
@@ -434,7 +455,7 @@ export const defaultContent: SiteContent = {
   ],
   stats: [
     { value: 24, suffix: "+", label: "Projects delivered" },
-    { value: 5, suffix: "", label: "In-house products" },
+    { value: 7, suffix: "", label: "In-house products" },
     { value: 4, suffix: "+", label: "Industries served" },
     { value: 100, suffix: "%", label: "Commitment to clients" },
   ],

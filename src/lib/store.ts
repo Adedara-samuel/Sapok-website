@@ -37,8 +37,20 @@ function withDefaults(stored: unknown): SiteContent {
   // Only keys actually saved override the defaults. Schema `.default()`s would otherwise
   // turn a section added after the last save (e.g. caseStudies) into an empty list.
   const saved = Object.fromEntries(Object.entries(parsed.data).filter(([k]) => k in stored));
-  return { ...defaultContent, ...saved };
+  const merged: SiteContent = { ...defaultContent, ...saved };
+  // Products launched after content was last saved in the admin are added to the saved lists,
+  // so a launch appears on the live site without re-entering it (edits made later are kept).
+  for (const slug of LAUNCHED) {
+    const product = defaultContent.products.find((p) => p.slug === slug);
+    if (product && !merged.products.some((p) => p.slug === slug)) merged.products = [product, ...merged.products];
+    const study = defaultContent.caseStudies.find((w) => w.slug === slug);
+    if (study && !merged.caseStudies.some((w) => w.slug === slug)) merged.caseStudies = [...merged.caseStudies.filter((w) => w.kind === "Client project"), study, ...merged.caseStudies.filter((w) => w.kind !== "Client project")];
+  }
+  return merged;
 }
+
+/** Slugs of products added to the site after it went live (see withDefaults). */
+const LAUNCHED = ["oja"];
 
 /* ---------------------------------- MongoDB --------------------------------- */
 
