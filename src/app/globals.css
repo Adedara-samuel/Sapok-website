@@ -171,12 +171,53 @@
     pointer-events: none;
   }
   .chapter-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
     overscroll-behavior: contain;
   }
 }
 
+/*
+ * Scrollbars in the SAPOK look: a slim teal thumb on the page canvas, brighter on hover.
+ * Chrome, Edge and Safari use the ::-webkit-scrollbar rules (they ignore them once
+ * scrollbar-color is set, so that is kept for Firefox only). Follows the light theme via tokens.
+ */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--teal) 55%, var(--line)), color-mix(in oklab, var(--teal-deep) 45%, var(--line)));
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background: linear-gradient(180deg, var(--teal), var(--teal-deep));
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--teal);
+}
+::-webkit-scrollbar-corner {
+  background: var(--ink);
+}
+/* Inner scroll areas sit on raised panels: blend the track with the panel instead of the page. */
+.chapter-scroll::-webkit-scrollbar-track,
+.panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chapter-scroll::-webkit-scrollbar-thumb,
+.panel ::-webkit-scrollbar-thumb {
+  border-color: transparent;
+  background-clip: padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--teal) 55%, var(--line)) var(--ink);
+  }
+}
 /* The custom cursor replaces the native one on fine pointers only (see Cursor.tsx) */
 html.custom-cursor,
 html.custom-cursor a,
