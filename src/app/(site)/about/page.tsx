@@ -5,6 +5,7 @@ import { SapokMark } from "@/components/brand/SapokMarks";
 import { ClientMarquee, CtaBand, PageHero, ProcessTimeline, StatsBand } from "@/components/site/blocks";
 import { SectionHead, sectionY, shell } from "@/components/site/SectionHead";
 import { Reveal, Stagger, StaggerItem } from "@/components/site/motion";
+import IdeaMolecule from "@/components/site/IdeaMolecule";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -48,6 +49,19 @@ export default async function AboutPage() {
       </section>
 
       <StatsBand stats={content.stats} />
+
+      {/* The idea behind SAPOK: small ideas bonding like atoms */}
+      <section className={`${shell} pt-20 md:pt-28`}>
+        <SectionHead tag="the idea behind sapok" title={content.idea.heading} highlight={content.idea.highlight} />
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-paper/85">
+            {content.idea.paragraphs.map((p, i, all) => (
+              <p key={i} className={i === all.length - 1 && all.length > 1 ? "border-l-2 border-teal pl-5 font-display text-xl font-bold text-paper" : undefined}>{p}</p>
+            ))}
+          </Reveal>
+          <IdeaMolecule />
+        </div>
+      </section>
 
       {/* Mission & vision */}
       <section className={`${shell} ${sectionY} grid gap-6 md:grid-cols-2`}>

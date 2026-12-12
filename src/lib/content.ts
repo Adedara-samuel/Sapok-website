@@ -38,6 +38,12 @@ export const contentSchema = z.object({
     heading: text(160),
     paragraphs: z.array(text(900)).max(6),
   }),
+  // The idea behind the company (About page): small ideas joining like atoms.
+  idea: z.object({
+    heading: text(80),
+    highlight: text(80),
+    paragraphs: z.array(text(900)).max(5),
+  }),
   mission: text(900),
   vision: text(900),
   values: z.array(z.object({ title: text(60), body: text(300) })).max(8),
@@ -163,10 +169,19 @@ export const defaultContent: SiteContent = {
       "We build for clients across healthcare, real estate, retail, faith communities and finance — and we build our own products too, so we know what it takes to run software, not just ship it.",
     ],
   },
+  idea: {
+    heading: "Small ideas, joined together,",
+    highlight: "become something big.",
+    paragraphs: [
+      "Everything around us, however large, is made of atoms too small to see. One atom joins another to form a molecule, molecules join more molecules, and in time they become something you can hold, live in or look up at.",
+      "We believe ideas work the same way. A little idea can look like nothing on its own. Join it to another, add the right people, design and engineering, and it grows into something big.",
+      "That is the idea behind SAPOK: every little idea can come true.",
+    ],
+  },
   mission:
-    "To deliver solutions that do more than satisfy — technology that goes beyond the brief and brings anything our clients can imagine into reality, and leaves them smiling long after launch.",
+    "To make every little idea come true. We take ideas of any size, join them with the right design, engineering and care, and turn them into technology that goes beyond what our clients imagined.",
   vision:
-    "To be Africa's most trusted all-round technology solutions company: the first call for anyone with an idea, known for products that last and clients who stay happy.",
+    "A world where no idea is too small to become something big, and where SAPOK TECH is Africa's most trusted place to bring an idea and watch it grow.",
   values: [
     { title: "Beyond satisfaction", body: "We aim past “good enough” — the goal is a client who is genuinely delighted." },
     { title: "Built to last", body: "Clean architecture, security and support, so what we build keeps working for years." },

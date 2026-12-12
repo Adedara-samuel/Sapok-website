@@ -46,8 +46,21 @@ function withDefaults(stored: unknown): SiteContent {
     const study = defaultContent.caseStudies.find((w) => w.slug === slug);
     if (study && !merged.caseStudies.some((w) => w.slug === slug)) merged.caseStudies = [...merged.caseStudies.filter((w) => w.kind === "Client project"), study, ...merged.caseStudies.filter((w) => w.kind !== "Client project")];
   }
+  // Default copy that has since been rewritten: upgrade it only where the saved text is still
+  // the old default, so anything edited in the admin is left alone.
+  if (merged.mission === OLD_DEFAULTS.mission) merged.mission = defaultContent.mission;
+  if (merged.vision === OLD_DEFAULTS.vision) merged.vision = defaultContent.vision;
+  merged.stats = merged.stats.map((s) => (s.label === "In-house products" && s.value === OLD_DEFAULTS.inHouseProducts ? (defaultContent.stats.find((d) => d.label === s.label) ?? s) : s));
   return merged;
 }
+
+const OLD_DEFAULTS = {
+  mission:
+    "To deliver solutions that do more than satisfy — technology that goes beyond the brief and brings anything our clients can imagine into reality, and leaves them smiling long after launch.",
+  vision:
+    "To be Africa's most trusted all-round technology solutions company: the first call for anyone with an idea, known for products that last and clients who stay happy.",
+  inHouseProducts: 5,
+};
 
 /** Slugs of products added to the site after it went live (see withDefaults). */
 const LAUNCHED = ["oja"];
