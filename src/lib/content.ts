@@ -170,18 +170,18 @@ export const defaultContent: SiteContent = {
     ],
   },
   idea: {
-    heading: "Small ideas, joined together,",
-    highlight: "become something big.",
+    heading: "Every big thing starts",
+    highlight: "as a little idea.",
     paragraphs: [
-      "Everything around us, however large, is made of atoms too small to see. One atom joins another to form a molecule, molecules join more molecules, and in time they become something you can hold, live in or look up at.",
-      "We believe ideas work the same way. A little idea can look like nothing on its own. Join it to another, add the right people, design and engineering, and it grows into something big.",
-      "That is the idea behind SAPOK: every little idea can come true.",
+      "SAPOK TECH exists so that little ideas get their chance. A note on your phone, a problem at work, something you keep saying you will do one day: we treat each one as the start of something real.",
+      "On its own, an idea can look small. Joined with the right design, engineering and people, it can become a product, a business, and something far bigger than where it began.",
+      "Bring the idea, however little. We are here to make it come true.",
     ],
   },
   mission:
-    "To make every little idea come true. We take ideas of any size, join them with the right design, engineering and care, and turn them into technology that goes beyond what our clients imagined.",
+    "To turn ideas of every size into technology that works. We listen, design, build and support each one, from the first sketch to launch and beyond, so the people who bring us an idea see it come true.",
   vision:
-    "A world where no idea is too small to become something big, and where SAPOK TECH is Africa's most trusted place to bring an idea and watch it grow.",
+    "A future where no idea is too small to become something big, and SAPOK TECH is the company Africa trusts to make it happen.",
   values: [
     { title: "Beyond satisfaction", body: "We aim past “good enough” — the goal is a client who is genuinely delighted." },
     { title: "Built to last", body: "Clean architecture, security and support, so what we build keeps working for years." },

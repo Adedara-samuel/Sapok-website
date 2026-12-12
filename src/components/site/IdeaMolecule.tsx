@@ -13,12 +13,12 @@ type Atom = { x: number; y: number; r: number; label?: string; from: [number, nu
 const CORE = { x: 260, y: 220, r: 62 };
 
 const ATOMS: Atom[] = [
-  { x: 260, y: 70, r: 34, label: "An idea", from: [-70, -40] },
-  { x: 402, y: 140, r: 34, label: "A sketch", from: [80, -60] },
-  { x: 402, y: 300, r: 34, label: "A need", from: [90, 50] },
-  { x: 260, y: 370, r: 34, label: "A dream", from: [50, 60] },
-  { x: 118, y: 300, r: 34, label: "A question", from: [-80, 60] },
-  { x: 118, y: 140, r: 34, label: "A problem", from: [-90, -50] },
+  { x: 260, y: 70, r: 38, label: "An idea", from: [-70, -40] },
+  { x: 402, y: 140, r: 38, label: "A sketch", from: [80, -60] },
+  { x: 402, y: 300, r: 38, label: "A need", from: [90, 50] },
+  { x: 260, y: 370, r: 38, label: "A dream", from: [50, 60] },
+  { x: 118, y: 300, r: 38, label: "A question", from: [-80, 60] },
+  { x: 118, y: 140, r: 38, label: "A problem", from: [-90, -50] },
   // Smaller atoms that join the ones above
   { x: 342, y: 34, r: 11, from: [60, -20] },
   { x: 478, y: 96, r: 11, from: [30, -50] },

@@ -204,16 +204,16 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           {tab === "Mission & vision" && (
             <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Idea behind SAPOK: heading"><Text value={c.idea.heading} onChange={(v) => patch("idea", { ...c.idea, heading: v })} /></Field>
+                <Field label="Why we exist: heading"><Text value={c.idea.heading} onChange={(v) => patch("idea", { ...c.idea, heading: v })} /></Field>
                 <Field label="Highlighted line" hint="shown in teal"><Text value={c.idea.highlight} onChange={(v) => patch("idea", { ...c.idea, highlight: v })} /></Field>
               </div>
               {c.idea.paragraphs.map((p, i) => (
-                <Field key={i} label={`Idea paragraph ${i + 1}`}>
+                <Field key={i} label={`Why we exist: paragraph ${i + 1}`}>
                   <Text area value={p} onChange={(v) => patch("idea", { ...c.idea, paragraphs: c.idea.paragraphs.map((x, j) => (j === i ? v : x)) })} />
                 </Field>
               ))}
-              <Field label="Mission"><Text area value={c.mission} onChange={(v) => patch("mission", v)} /></Field>
               <Field label="Vision"><Text area value={c.vision} onChange={(v) => patch("vision", v)} /></Field>
+              <Field label="Mission"><Text area value={c.mission} onChange={(v) => patch("mission", v)} /></Field>
               <Field label="Values">
                 <Repeater
                   items={c.values}

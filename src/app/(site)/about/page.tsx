@@ -23,6 +23,33 @@ export default async function AboutPage() {
     <>
       <PageHero tag="about us" title="An all-round" highlight="technology partner." intro={about.heading} />
 
+      {/* The idea behind SAPOK: small ideas bonding like atoms */}
+      <section className={`${shell} pb-4`}>
+        <SectionHead tag="why we exist" title={content.idea.heading} highlight={content.idea.highlight} />
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-paper/85">
+            {content.idea.paragraphs.map((p, i, all) => (
+              <p key={i} className={i === all.length - 1 && all.length > 1 ? "border-l-2 border-teal pl-5 font-display text-xl font-bold text-paper" : undefined}>{p}</p>
+            ))}
+          </Reveal>
+          <IdeaMolecule />
+        </div>
+      </section>
+
+      {/* Where we are going, then how we get there */}
+      <section className={`${shell} ${sectionY} grid gap-6 md:grid-cols-2`}>
+        <Reveal className="panel spotlight p-8 sm:p-10">
+          <span className="grid size-12 place-items-center rounded-2xl bg-coral/10 text-coral"><Eye className="size-6" /></span>
+          <h2 className="mt-6 font-display text-3xl font-extrabold">Our vision</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">{content.vision}</p>
+        </Reveal>
+        <Reveal delay={0.1} className="panel spotlight p-8 sm:p-10">
+          <span className="grid size-12 place-items-center rounded-2xl bg-teal/10 text-teal"><Compass className="size-6" /></span>
+          <h2 className="mt-6 font-display text-3xl font-extrabold">Our mission</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">{content.mission}</p>
+        </Reveal>
+      </section>
+
       {/* Story + founder */}
       <section className={`${shell} grid gap-6 pb-20 lg:grid-cols-[1.4fr_1fr]`}>
         <Reveal className="panel p-8 sm:p-10">
@@ -49,33 +76,6 @@ export default async function AboutPage() {
       </section>
 
       <StatsBand stats={content.stats} />
-
-      {/* The idea behind SAPOK: small ideas bonding like atoms */}
-      <section className={`${shell} pt-20 md:pt-28`}>
-        <SectionHead tag="the idea behind sapok" title={content.idea.heading} highlight={content.idea.highlight} />
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <Reveal className="space-y-5 text-lg leading-relaxed text-paper/85">
-            {content.idea.paragraphs.map((p, i, all) => (
-              <p key={i} className={i === all.length - 1 && all.length > 1 ? "border-l-2 border-teal pl-5 font-display text-xl font-bold text-paper" : undefined}>{p}</p>
-            ))}
-          </Reveal>
-          <IdeaMolecule />
-        </div>
-      </section>
-
-      {/* Mission & vision */}
-      <section className={`${shell} ${sectionY} grid gap-6 md:grid-cols-2`}>
-        <Reveal className="panel spotlight p-8 sm:p-10">
-          <span className="grid size-12 place-items-center rounded-2xl bg-teal/10 text-teal"><Compass className="size-6" /></span>
-          <h2 className="mt-6 font-display text-3xl font-extrabold">Our mission</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{content.mission}</p>
-        </Reveal>
-        <Reveal delay={0.1} className="panel spotlight p-8 sm:p-10">
-          <span className="grid size-12 place-items-center rounded-2xl bg-coral/10 text-coral"><Eye className="size-6" /></span>
-          <h2 className="mt-6 font-display text-3xl font-extrabold">Our vision</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{content.vision}</p>
-        </Reveal>
-      </section>
 
       <section className={`${shell} ${sectionY}`}>
         <SectionHead tag="our values" title="What we" highlight="stand for." />
